@@ -1,22 +1,26 @@
-import { openai, check, curve1, curve2, discord, figma, framer, notion, photoshop, protopie, raindrop, slack } from "../assets";
+import { check, curve1, curve2, discord, figma, framer, notion, photoshop, protopie, raindrop, slack } from "../assets";
+import { default as mlabsLight } from "../assets/mlabs/logo-light.svg";
 import Button from "../components/Button";
 import Section from "../components/Section";
 
 const collabContent = [
     {
-        title: "Seamless Integration",
-        text: "With smart automation and top-notch security, it's the perfect solution for teams looking to work smarter.",
+        title: "Shared notebooks with real-time chat",
     },
-    { title: "Smart Automation" },
-    { title: "Top-notch Security" },
+    {
+        title: "Multi-agent sessions for cross-function workflows",
+    },
+    {
+        title: "Private data zones for secure experiments",
+    },
 ];
 
 const collabApps = [
     {
-        title: "Figma",
-        icon: figma,
-        width: 26,
-        height: 36,
+        title: "Slack",
+        icon: slack,
+        width: 34,
+        height: 35,
     },
     {
         title: "Notion",
@@ -25,40 +29,34 @@ const collabApps = [
         height: 36,
     },
     {
-        title: "Discord",
-        icon: discord,
+        title: "Google Drive",
+        icon: discord, // placeholder
         width: 36,
         height: 28,
     },
     {
-        title: "Slack",
-        icon: slack,
+        title: "Trello",
+        icon: slack, // placeholder
         width: 34,
         height: 35,
     },
     {
-        title: "Photoshop",
-        icon: photoshop,
+        title: "Figma",
+        icon: figma,
+        width: 26,
+        height: 36,
+    },
+    {
+        title: "Zapier",
+        icon: protopie, // placeholder
         width: 34,
         height: 34,
     },
     {
-        title: "Protopie",
-        icon: protopie,
-        width: 34,
-        height: 34,
-    },
-    {
-        title: "Framer",
-        icon: framer,
+        title: "Firebase",
+        icon: framer, // placeholder
         width: 26,
         height: 34,
-    },
-    {
-        title: "Raindrop",
-        icon: raindrop,
-        width: 38,
-        height: 32,
     },
 ];
 
@@ -67,7 +65,7 @@ const Collaboration = () => {
         <Section crosses>
             <div className="container lg:flex">
                 <div className="max-w-[25rem]">
-                    <h2 className="h2 mb-4 md:mb-8">AI Chat App for seamless collaboration</h2>
+                    <h2 className="h2 mb-4 md:mb-8">AI Workspace for Seamless Team Flow</h2>
 
                     <ul className="max-w-[22rem] mb-10 md:mb-14">
                         {collabContent.map((item, i) => (
@@ -81,20 +79,17 @@ const Collaboration = () => {
                         ))}
                     </ul>
 
-                    <Button>
-                        Try it now
-                    </Button>
-
+                    <Button href="/app">Try it now</Button>
                 </div>
 
                 <div className="lg:ml-auto xl:w-[38rem] mt-4">
-                    <p className="body-2 mb-8 text-n-4 md:mb-16 lg:mb-32 lg:w-[22rem] lg:mx-auto">With smart automation and top-notch security, it's the perfect solution for teams looking to work smarter.</p>
+                    <p className="body-2 mb-8 text-n-4 md:mb-16 lg:mb-32 lg:w-[22rem] lg:mx-auto">Teams use mLabs to research, design, and launch AI-powered tools without context switching.</p>
 
                     <div className="relative left-1/2 flex w-[22rem] aspect-square border border-n-6 rounded-full -translate-x-1/2 scale:75 md:scale-100">
                         <div className="flex w-60 aspect-square m-auto border border-n-6 rounded-full">
                             <div className="w-[6rem] aspect-square m-auto p-[0.2rem] bg-conic-gradient rounded-full">
                                 <div className="flex items-center justify-center w-full h-full bg-n-8 rounded-full">
-                                    <img src={openai} width={48} height={48} alt="OpenAI" />
+                                    <img src={mlabsLight} width={48} height={48} alt="mLabs" />
                                 </div>
                             </div>
                         </div>

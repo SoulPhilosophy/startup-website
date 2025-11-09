@@ -1,47 +1,15 @@
 import { useLocation } from "react-router-dom";
 import { disablePageScroll, enablePageScroll } from "scroll-lock";
 
-import { background, openai } from "../assets";
+import { background } from "../assets";
+import { default as mlabsLight } from "../assets/mlabs/logo-light.svg";
 import Button from "./Button";
 import MenuSvg from "../assets/svg/MenuSvg";
 import { useState } from "react";
+import { navigation, mobileNavigation } from "../constants/mlabs";
 
-const navigation = [
-    {
-        id: "0",
-        title: "Features",
-        url: "#features",
-    },
-    {
-        id: "1",
-        title: "Pricing",
-        url: "#pricing",
-    },
-    {
-        id: "2",
-        title: "How to use",
-        url: "#how-to-use",
-    },
-    {
-        id: "3",
-        title: "Roadmap",
-        url: "#roadmap",
-    },
-    {
-        id: "4",
-        title: "New account",
-        url: "#signup",
-        onlyMobile: true,
-    },
-    {
-        id: "5",
-        title: "Sign in",
-        url: "#login",
-        onlyMobile: true,
-    },
-];
 
-const Header = () => {
+const Navbar = () => {
     const pathname = useLocation();
     const [openNavigation, setOpenNavigation] = useState(false);
 
@@ -66,7 +34,7 @@ const Header = () => {
         <div className={`fixed top-0 left-0 w-full z-50  border-b border-n-6 lg:bg-n-8/90 lg:backdrop-blur-sm ${openNavigation ? "bg-n-8" : "bg-n-8/90 backdrop-blur-sm"}`}>
             <div className="flex items-center px-5 lg:px-7.5 xl:px-10 max-lg:py-4">
                 <a className="block w-[12rem] xl:mr-8" href="#hero">
-                    <img src={openai} width={190} height={40} alt="OpenAI" />
+                    <img src={mlabsLight} width={160} height={40} alt="mLabs" />
                 </a>
 
                 <nav className={`${openNavigation ? "flex" : "hidden"} fixed top-[5rem] left-0 right-0 bottom-0 bg-n-8 lg:static lg:flex lg:mx-auto lg:bg-transparent`}>
@@ -76,13 +44,25 @@ const Header = () => {
                                 key={item.id}
                                 href={item.url}
                                 onClick={handleClick}
-                                className={`block relative font-code text-2xl uppercase text-white transition-colors hover:text-color-1 ${item.onlyMobile ? "lg:hidden" : ""} px-6 py-6 md:py-8 lg:-mr-0.25 lg:text-xs lg:font-semibold ${
+                                className={`block relative font-code text-2xl uppercase text-white transition-colors hover:text-color-1 px-6 py-6 md:py-8 lg:-mr-0.25 lg:text-xs lg:font-semibold ${
                                     item.url === pathname.hash ? "z-2 lg:text-white" : "lg:text-white/50"
                                 } lg:leading-5 lg:hover:text-white xl:px-12`}
                             >
                                 {item.title}
                             </a>
                         ))}
+                        <div className="lg:hidden flex flex-col items-center mt-8">
+                            {mobileNavigation.map((item) => (
+                                <a
+                                    key={item.id}
+                                    href={item.url}
+                                    onClick={handleClick}
+                                    className="block relative font-code text-2xl uppercase text-white transition-colors hover:text-color-1 px-6 py-6"
+                                >
+                                    {item.title}
+                                </a>
+                            ))}
+                        </div>
                     </div>
 
                     <div className="absolute inset-0 pointer-events-none lg:hidden">
@@ -104,11 +84,8 @@ const Header = () => {
                     </div>
                 </nav>
 
-                <a href="#signup" className="button hidden mr-8 text-white/50 transition-colors hover:text-white lg:block">
-                    New account
-                </a>
-                <Button className="hidden lg:flex" href="#login">
-                    Sign in
+                <Button className="hidden lg:flex" href="/app">
+                    {'Launch Studio ->'}
                 </Button>
 
                 <Button className="ml-auto lg:hidden" onClick={toggleNavigation}>
@@ -119,4 +96,4 @@ const Header = () => {
     );
 };
 
-export default Header;
+export default Navbar;

@@ -9,7 +9,7 @@ const Services = () => {
     return (
         <Section id="how-to-use">
             <div className="container">
-                <Heading title="Generative AI made for creators." text="OpenAI unlocks the potential of AI-powered applications" />
+                <Heading title="Smartest AI Stack in One Platform." text="Compose, train, and deploy multi-modal agents with zero DevOps friction." />
 
                 <div className="relative">
                     <div className="relative z-1 flex items-center h-[39rem] mb-5 p-8 border border-white/10 rounded-3xl overflow-hidden lg:p-20 xl:h-[46rem]">
@@ -17,21 +17,19 @@ const Services = () => {
                             <img className="w-full h-full object-cover md:object-right" width={800} alt="" height={730} src={service1} />
                         </div>
 
-                        <div className="relative z-1 max-w-[17rem] ml-auto">
-                            <h4 className="h4 mb-4">Smartest AI</h4>
-                            <p className="body-2 mb-[3rem] text-n-3">OpenAI unlocks the potential of AI-powered applications</p>
+                        <div className="relative z-1 max-w-[22rem] ml-auto">
                             <ul className="body-2">
                                 <li className="flex items-start py-4 border-t border-n-6">
                                     <img width={24} height={24} src={check} />
-                                    <p className="ml-4">Photo generating</p>
+                                    <p className="ml-4">Rapid prototyping</p>
                                 </li>
                                 <li className="flex items-start py-4 border-t border-n-6">
                                     <img width={24} height={24} src={check} />
-                                    <p className="ml-4">Photo enhance</p>
+                                    <p className="ml-4">API orchestration</p>
                                 </li>
                                 <li className="flex items-start py-4 border-t border-n-6">
                                     <img width={24} height={24} src={check} />
-                                    <p className="ml-4">Seamless Integration</p>
+                                    <p className="ml-4">Edge deployment</p>
                                 </li>
                             </ul>
                         </div>
@@ -49,20 +47,20 @@ const Services = () => {
                             </div>
 
                             <div className="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-b from-n-8/0 to-n-8/90 lg:p-15">
-                                <h4 className="h4 mb-4">Photo editing</h4>
-                                <p className="body-2 mb-[3rem] text-n-3">Automatically enhance your photos using our AI app&apos;s photo editing feature. Try it now!</p>
+                                <h4 className="h4 mb-4">Visual Intelligence</h4>
+                                <p className="body-2 mb-[3rem] text-n-3">Enhance and interpret images instantly with our Vision Agent.</p>
                             </div>
 
                             <div className="absolute top-8 right-8 max-w-[17.5rem] py-6 px-8 bg-black rounded-t-xl rounded-bl-xl font-code text-base lg:top-16 lg:right-[8.75rem] lg:max-w-[17.5rem]">
-                                Hey OpenAI, enhance this photo
+                                Hey mLabs, sharpen this image.
                                 <ChatBubbleWing className="absolute left-full bottom-0" />
                             </div>
                         </div>
 
                         <div className="p-4 bg-[#15131D] rounded-3xl overflow-hidden lg:min-h-[46rem]">
                             <div className="py-12 px-4 xl:px-8">
-                                <h4 className="h4 mb-4">Video generation</h4>
-                                <p className="body-2 mb-[2rem] text-n-3">The world’s most powerful AI photo and video art generation engine. What will you create?</p>
+                                <h4 className="h4 mb-4">Generate Stories at Scale</h4>
+                                <p className="body-2 mb-[2rem] text-n-3">Turn scripts into AI-rendered videos with voice, music and motion.</p>
 
                                 <ul className="flex items-center justify-between">
                                     {openaiServicesIcons.map((item, index) => (
@@ -79,19 +77,15 @@ const Services = () => {
                                 <img src={service3} className="w-full h-full object-cover" width={520} height={400} alt="" />
 
                                 <div className="absolute top-8 left-[3.125rem] w-full max-w-[14rem] pt-2.5 pr-2.5 pb-7 pl-5 bg-n-6 rounded-t-xl rounded-br-xl font-code text-base md:max-w-[17.5rem]">
-                                    Video generated!
+                                    Video rendered ✔
                                     <div className="absolute left-5 -bottom-[1.125rem] flex items-center justify-center w-[2.25rem] h-[2.25rem] bg-color-1 rounded-[0.75rem]">
-                                        <img src={openaiWhiteSymbol} width={26} height={26} alt="OpenAI" />
+                                        <img src={openaiWhiteSymbol} width={26} height={26} alt="mLabs" />
                                     </div>
                                     <p className="tagline absolute right-2.5 bottom-1 text-[0.625rem] text-n-3 uppercase">just now</p>
                                     <ChatBubbleWing className="absolute right-full bottom-0 -scale-x-100" pathClassName="fill-n-6" />
                                 </div>
                                 <div className="absolute left-0 bottom-0 w-full flex items-center p-6">
-                                    <img src={play} width={24} height={24} alt="" className="object-contain mr-3" />
-
-                                    <div className="flex-1 bg-[#D9D9D9]">
-                                        <div className="w-1/2 h-0.5 bg-color-1"></div>
-                                    </div>
+                                    <p className="tagline absolute left-4 bottom-4 text-[0.625rem] text-n-3 uppercase">Powered by mLabs CineAI</p>
                                 </div>
                             </div>
                         </div>

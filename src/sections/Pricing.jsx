@@ -5,22 +5,25 @@ import Button from "../components/Button";
 
 const pricing = [
     {
-        title: "Basic",
-        description: "AI chatbot, personalized recommendations",
+        title: "Starter",
+        description: "Basic agents, 1 workspace, Community support",
         price: "0",
-        features: ["An AI chatbot that can understand your queries", "Personalized recommendations based on your preferences", "Ability to explore the app and its features without any cost"],
+        features: ["Basic agents", "1 workspace", "Community support"],
+        cta: "Sign Up",
     },
     {
-        title: "Premium",
-        description: "Advanced AI chatbot, priority support, analytics dashboard",
-        price: "9.99",
-        features: ["An advanced AI chatbot that can understand complex queries", "An analytics dashboard to track your conversations", "Priority support to solve issues quickly"],
+        title: "Pro Creator",
+        description: "All apps + priority API, Team collab, Analytics",
+        price: "199",
+        features: ["All apps + priority API", "Team collab", "Analytics"],
+        cta: "Upgrade Now",
     },
     {
         title: "Enterprise",
-        description: "Custom AI chatbot, advanced analytics, dedicated account",
+        description: "Dedicated infra, Private deployment, 24/7 support, Compliance suite",
         price: null,
-        features: ["An AI chatbot that can understand your queries", "Personalized recommendations based on your preferences", "Ability to explore the app and its features without any cost"],
+        features: ["Dedicated infra", "Private deployment", "24/7 support", "Compliance suite"],
+        cta: "Contact Sales",
     },
 ];
 
@@ -35,7 +38,7 @@ const Pricing = () => {
                     </div>
                 </div>
 
-                <Heading tag="Get started with OpenAI" title="Pay once, use forever" />
+                <Heading tag="Start lean, scale limitlessly" title="Pay as you grow" />
 
                 <div className="relative">
                     <div className="flex gap-[1rem] max-lg:flex-wrap">
@@ -54,8 +57,8 @@ const Pricing = () => {
                                     )}
                                 </div>
 
-                                <Button className="w-full mb-6" href={item.price ? "/pricing" : "mailto:your-email@domain.com"} white={item.price}>
-                                    {item.price ? "Get started" : "Contact us"}
+                                <Button className="w-full mb-6" href={item.price ? "/pricing" : "mailto:sales@mlabs.com"} white={!!item.price}>
+                                    {item.cta}
                                 </Button>
 
                                 <ul>
@@ -79,8 +82,8 @@ const Pricing = () => {
                 </div>
 
                 <div className="flex justify-center mt-10">
-                    <a className="text-xs font-code font-bold tracking-wider uppercase border-b" href="#pricing">
-                        See the full details
+                    <a className="text-xs font-code font-bold tracking-wider uppercase border-b" href="/pricing-details">
+                        View full pricing
                     </a>
                 </div>
             </div>

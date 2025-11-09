@@ -61,11 +61,9 @@ export { default as telegram } from './socials/telegram.svg';
 export { default as twitter } from './socials/twitter.svg';
 
 // General Imports
-export { default as openai } from './openai.svg';
 export { default as check } from './check.svg';
 export { default as check2 } from './check-02.svg';
 export { default as loading1 } from './loading-01.svg';
-export { default as openaiWhiteSymbol } from './openai-symbol-white.svg';
 export { default as play } from './play.svg';
 export { default as gradient } from './gradient.png';
 export { default as smallSphere } from './4-small.png';
