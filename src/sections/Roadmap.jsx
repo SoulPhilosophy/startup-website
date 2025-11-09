@@ -7,47 +7,55 @@ import { check2, grid, loading1, gradient, roadmap1, roadmap2, roadmap3, roadmap
 const roadmap = [
     {
         id: "0",
-        title: "Voice recognition",
-        text: "Enable the chatbot to understand and respond to voice commands, making it easier for users to interact with the app hands-free.",
-        date: "May 2023",
+        title: "MVP Launch",
+        text: "InsideGenie AI assistant for founders",
+        date: "Q1 2026",
         status: "done",
         imageUrl: roadmap1,
         colorful: true,
     },
     {
         id: "1",
-        title: "Gamification",
-        text: "Add game-like elements, such as badges or leaderboards, to incentivize users to engage with the chatbot more frequently.",
-        date: "May 2023",
+        title: "Edge Deployment",
+        text: "Run agents on devices offline",
+        date: "Q2 2026",
         status: "progress",
         imageUrl: roadmap2,
     },
     {
         id: "2",
-        title: "Chatbot customization",
-        text: "Allow users to customize the chatbot's appearance and behavior, making it more engaging and fun to interact with.",
-        date: "May 2023",
-        status: "done",
+        title: "Vertical AI Kits",
+        text: "Finance & Education packages",
+        date: "Q3 2026",
+        status: "planned",
         imageUrl: roadmap3,
     },
     {
         id: "3",
-        title: "Integration with APIs",
-        text: "Allow the chatbot to access external data sources, such as weather APIs or news APIs, to provide more relevant recommendations.",
-        date: "May 2023",
-        status: "progress",
+        title: "Enterprise Dashboard",
+        text: "Analytics + governance hub",
+        date: "Q4 2026",
+        status: "planned",
         imageUrl: roadmap4,
-    }
+    },
+    {
+        id: "4",
+        title: "mLabs OS",
+        text: "Unified workspace 2.0",
+        date: "2027",
+        status: "concept",
+        imageUrl: roadmap1,
+    },
 ];
 
 const Roadmap = () => (
     <Section className="overflow-hidden" id="roadmap">
         <div className="container md:pb-10">
-            <Heading tag="Ready to get started" title="What we’re working on" />
+            <Heading tag="Roadmap" title="What we’re working on" />
 
             <div className="relative grid gap-6 md:grid-cols-2 md:gap-4 md:pb-[7rem]">
                 {roadmap.map((item) => {
-                    const status = item.status === "done" ? "Done" : "In progress";
+                    const status = item.status === "done" ? "Done" : item.status === "progress" ? "In progress" : item.status === "planned" ? "Planned" : "Concept";
 
                     return (
                         <div className={`md:flex even:md:translate-y-[7rem] p-0.25 rounded-[2.5rem] ${item.colorful ? "bg-conic-gradient" : "bg-n-6"}`} key={item.id}>
@@ -60,7 +68,7 @@ const Roadmap = () => (
                                         <Tagline>{item.date}</Tagline>
 
                                         <div className="flex items-center px-4 py-1 bg-white rounded text-n-8">
-                                            <img className="mr-2.5" src={item.status === "done" ? check2 : loading1} width={16} height={16} alt={status} />
+                                            <img className="mr-2.5" src={item.status === "done" ? check2 : item.status === "progress" ? loading1 : undone} width={16} height={16} alt={status} />
                                             <div className="tagline">{status}</div>
                                         </div>
                                     </div>
@@ -84,7 +92,7 @@ const Roadmap = () => (
             </div>
 
             <div className="flex justify-center mt-12 md:mt-15 xl:mt-20">
-                <Button href="#roadmap">Our roadmap</Button>
+                <Button href="/roadmap">Our roadmap</Button>
             </div>
         </div>
     </Section>

@@ -6,48 +6,54 @@ import { benefitIcon1, benefitIcon2, benefitIcon3, benefitIcon4, benefitImage2 }
 
 const benefits = [
     {
-        title: "Ask anything",
-        text: "Lets users quickly find answers to their questions without having to search through multiple sources.",
+        title: "Unified AI Studio",
+        text: "Research to deployment in one place.",
         backgroundUrl: "./src/assets/benefits/card-1.svg",
         iconUrl: benefitIcon1,
         imageUrl: benefitImage2,
+        cta: "Open workspace",
     },
     {
-        title: "Improve everyday",
-        text: "The app uses natural language processing to understand user queries and provide accurate and relevant responses.",
+        title: "Faster Prototyping",
+        text: "Ship MVPs in days using our pre-trained models.",
         backgroundUrl: "./src/assets/benefits/card-2.svg",
         iconUrl: benefitIcon2,
         imageUrl: benefitImage2,
         light: true,
+        cta: "Start building",
     },
     {
-        title: "Connect everywhere",
-        text: "Connect with the AI chatbot from anywhere, on any device, making it more accessible and convenient.",
+        title: "Enterprise-Grade Security",
+        text: "SOC 2 alignment built in.",
         backgroundUrl: "./src/assets/benefits/card-3.svg",
         iconUrl: benefitIcon3,
         imageUrl: benefitImage2,
+        cta: "See standards",
     },
     {
-        title: "Fast responding",
-        text: "Lets users quickly find answers to their questions without having to search through multiple sources.",
+        title: "Modular Architecture",
+        text: "Share core agents across projects.",
         backgroundUrl: "./src/assets/benefits/card-4.svg",
         iconUrl: benefitIcon4,
         imageUrl: benefitImage2,
         light: true,
+        cta: "View framework",
     },
     {
-        title: "Ask anything",
-        text: "Lets users quickly find answers to their questions without having to search through multiple sources.",
+        title: "Bootstrapped Efficiency",
+        text: "Do more with credits and open source.",
         backgroundUrl: "./src/assets/benefits/card-5.svg",
         iconUrl: benefitIcon1,
         imageUrl: benefitImage2,
+        cta: "Learn how",
     },
     {
-        title: "Improve everyday",
-        text: "The app uses natural language processing to understand user queries and provide accurate and relevant responses.",
+        title: "Human-Centered AI",
+        text: "Designed for clarity and control.",
         backgroundUrl: "./src/assets/benefits/card-6.svg",
         iconUrl: benefitIcon2,
         imageUrl: benefitImage2,
+        cta: "Experience demo",
     },
 ];
 
@@ -55,7 +61,7 @@ const Benefits = () => {
     return (
         <Section id="features">
             <div className="container relative z-2">
-                <Heading className="md:max-w-md lg:max-w-2xl" title="Chat Smarter, Not Harder with OpenAI" />
+                <Heading className="md:max-w-md lg:max-w-2xl" title="Build Smarter. Scale Faster." />
 
                 <div className="flex flex-wrap gap-10 mb-10">
                     {benefits.map((item, i) => (
@@ -71,7 +77,7 @@ const Benefits = () => {
                                 <p className="body-2 mb-6 text-n-3">{item.text}</p>
                                 <div className="flex items-center mt-auto">
                                     <img src={item.iconUrl} width={48} height={48} alt={item.title} />
-                                    <p className="ml-auto font-code text-xs font-bold text-white uppercase tracking-wider">Explore more</p>
+                                    <p className="ml-auto font-code text-xs font-bold text-white uppercase tracking-wider">{item.cta}</p>
                                     <Arrow />
                                 </div>
                             </div>

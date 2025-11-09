@@ -4,6 +4,7 @@ import Section from "../components/Section";
 import { MouseParallax, ScrollParallax } from "react-just-parallax";
 import { useEffect, useRef, useState } from "react";
 import Notification from "../components/Notification";
+import PartnerLogos from "../components/PartnerLogos";
 import PlusSvg from "../assets/svg/PlusSvg";
 
 const BackgroundCircles = ({ parallaxRef }) => {
@@ -57,14 +58,14 @@ const Hero = () => {
             <div className="container relative" ref={parallaxRef}>
                 <div className="relative z-1 max-w-[62rem] mx-auto text-center mb-[3.875rem] md:mb-20 lg:mb-[6.25rem]">
                     <h1 className="h1 mb-6">
-                        Explore the Possibilities of&nbsp;AI&nbsp;Chatting with {` `}
+                        Build the next intelligence wave with{` `}
                         <span className="inline-block relative">
-                            OpenAI <img src={curve} className="absolute top-full left-0 w-full xl:-mt-2" width={624} height={28} alt="" />
+                            Micro AI Labs <img src={curve} className="absolute top-full left-0 w-full xl:-mt-2" width={624} height={28} alt="" />
                         </span>
                     </h1>
-                    <p className="body-1 max-w-3xl mx-auto mb-6 text-n-2 lg:mb-8">Unleash the power of AI within OpenAI. Upgrade your productivity with OpenAI, the open AI chat app.</p>
-                    <Button href="#pricing" white>
-                        Get started
+                    <p className="body-1 max-w-3xl mx-auto mb-6 text-n-2 lg:mb-8">A lean AI studio helping founders and teams research, prototype, and deploy AI products 10× faster.</p>
+                    <Button href="/app" white>
+                        {'Start Free ->'}
                     </Button>
                 </div>
                 <div className="relative max-w-[23rem] mx-auto md:max-w-5xl xl:mb-24">
@@ -75,31 +76,34 @@ const Hero = () => {
                             <div className="aspect-[33/40] rounded-b-[0.9rem] overflow-hidden md:aspect-[688/490] lg:aspect-[1024/490]">
                                 <img src={robot} className="w-full scale-[1.7] translate-y-[8%] md:scale-[1] md:-translate-y-[10%] lg:-translate-y-[23%]" width={1024} height={490} alt="" />
 
-                                <div className="flex items-center h-[3.5rem] px-6 bg-n-8/80 rounded-[1.7rem] absolute left-4 right-4 bottom-5 md:left-1/2 md:right-auto md:bottom-8 md:w-[31rem] md:-translate-x-1/2 text-base">
-                                    <img className="w-5 h-5 mr-4" src={loading} alt="" />
-                                    AI is generating
+                                <div className="absolute left-4 right-4 bottom-5 md:left-1/2 md:right-auto md:bottom-8 md:w-[31rem] md:-translate-x-1/2">
+                                    <div className="flex items-center h-[3.5rem] px-6 bg-n-8/80 rounded-[1.7rem] text-base mb-4">
+                                        <img className="w-5 h-5 mr-4" src={loading} alt="" />
+                                        AI agents initializing.
+                                    </div>
+                                    <Notification
+                                        className="hidden absolute -right-[5.5rem] bottom-[11rem] w-[18rem] xl:flex"
+                                        title="Model training complete"
+                                        subcopy="2 m ago · Server batch #47"
+                                    />
                                 </div>
 
-                                <ScrollParallax isAbsolutelyPositioned>
-                                    <ul className="hidden absolute -left-[5.5rem] bottom-[7.5rem] px-1 py-1 bg-[#474060]/40 backdrop-blur border border-white/10 rounded-2xl xl:flex">
-                                        <li className="p-5">
-                                            <img src={homeSmile} width={24} height={25} alt="" />
+                                <div className="hidden absolute -left-[5.5rem] bottom-[7.5rem] px-1 py-1 bg-[#474060]/40 backdrop-blur border border-white/10 rounded-2xl xl:flex">
+                                    <ul className="flex">
+                                        <li className="p-3">
+                                            <Button className="text-xs">Launch Agent</Button>
                                         </li>
-                                        <li className="p-5">
-                                            <img src={file02} width={24} height={25} alt="" />
-                                        </li>                                        
-                                        <li className="p-5">
-                                            <img src={searchMd} width={24} height={25} alt="" />
-                                        </li>                                        
-                                        <li className="p-5">
-                                            <img src={plusSquare} width={24} height={25} alt="" />
+                                        <li className="p-3">
+                                            <Button className="text-xs">Summarize Doc</Button>
+                                        </li>
+                                        <li className="p-3">
+                                            <Button className="text-xs">Generate App</Button>
+                                        </li>
+                                        <li className="p-3">
+                                            <Button className="text-xs">View Metrics</Button>
                                         </li>
                                     </ul>
-                                </ScrollParallax>
-
-                                <ScrollParallax isAbsolutelyPositioned>
-                                    <Notification className="hidden absolute -right-[5.5rem] bottom-[11rem] w-[18rem] xl:flex" title="Code generation" />
-                                </ScrollParallax>
+                                </div>
                             </div>
                         </div>
 
@@ -113,23 +117,7 @@ const Hero = () => {
                     <BackgroundCircles />
                 </div>
 
-                <div className="hidden relative z-10 mt-20 lg:block">
-                    <h5 className="tagline mb-6 text-center text-white/50">Helping people create beautiful content at</h5>
-                    <ul className="flex">
-                        <li className="flex items-center justify-center flex-1 h-[8.5rem]">
-                            <img src={yourlogo} width={134} height={28} alt="" />
-                        </li>
-                        <li className="flex items-center justify-center flex-1 h-[8.5rem]">
-                            <img src={yourlogo} width={134} height={28} alt="" />
-                        </li>
-                        <li className="flex items-center justify-center flex-1 h-[8.5rem]">
-                            <img src={yourlogo} width={134} height={28} alt="" />
-                        </li>
-                        <li className="flex items-center justify-center flex-1 h-[8.5rem]">
-                            <img src={yourlogo} width={134} height={28} alt="" />
-                        </li>
-                    </ul>
-                </div>
+                <PartnerLogos />
             </div>
 
             <div className="hidden absolute top-[55.25rem] left-10 right-10 h-0.25 bg-n-6 pointer-events-none xl:block" />
